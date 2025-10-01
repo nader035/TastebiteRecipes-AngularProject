@@ -1,0 +1,31 @@
+<app-page-container>
+  <app-page-title title="Recipes"></app-page-title>
+  @if (queryParam()) {
+  <div class="d-flex justify-content-center align-items-center mb-3">
+    <h2>Results for : {{ queryParam() }}</h2>
+  </div>
+  } @if (isFetching() && !errorMessage()) {
+  <div class="d-flex justify-content-center align-items-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+  }@else if (errorMessage()){
+  <div class="d-flex justify-content-center align-items-center">
+    <p class="text-danger">{{ errorMessage() }}</p>
+  </div>
+  }@else if (!recipes().length){
+  <div class="d-flex justify-content-center align-items-center">
+    <p class="text-danger">No recipes found {{ queryParam() ? `for "${queryParam()}"` : '' }}</p>
+  </div>
+  }@else {
+  <div class="row">
+    @for (recipe of recipes(); track $index) {
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+      <app-recipe-item [recipe]="recipe"></app-recipe-item>
+    </div>
+    }
+  </div>
+
+  }
+</app-page-container>

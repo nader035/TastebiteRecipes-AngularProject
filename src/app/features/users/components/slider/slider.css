@@ -1,0 +1,37 @@
+.carousel {
+  height: 500px;
+}
+.carousel .carousel-inner {
+  height: 100%;
+}
+
+.carousel .carousel-item img {
+  width: 450px;
+  background-color: #c8c6c6;
+  height: 100%;
+  object-fit: contain;
+}
+.carousel-control-prev,
+.carousel-control-next {
+  height: fit-content;
+  width: fit-content;
+
+  transform: translateY(-50%);
+}
+.carousel-control-prev {
+  position: absolute;
+  left: 0;
+  top: 50%;
+}
+.carousel-control-next {
+  position: absolute;
+  right: 0;
+  top: 50%;
+}
+
+/* Recipe */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.75rem;
+  color: var(--black);
+}

@@ -1,0 +1,10 @@
+.searchLogo {
+  cursor: pointer;
+  right: -35px;
+}
+.dropdown {
+  width: 300px;
+}
+.dropdown-item {
+  font-size: 12px;
+}

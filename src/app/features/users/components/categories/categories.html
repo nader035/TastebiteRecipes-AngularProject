@@ -1,0 +1,24 @@
+<app-page-container>
+  <app-page-title title="Categories"></app-page-title>
+  @if (isFetching() && !errorMessage()) {
+  <div class="d-flex justify-content-center align-items-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+  }@else if (errorMessage()){
+  <div class="d-flex justify-content-center align-items-center">
+    <p class="text-danger">{{ errorMessage() }}</p>
+  </div>
+  }@else {
+  <div class="row tags">
+    @for (tag of tags(); track $index) {
+    <div class="col-6 col-sm-4 col-md-2 mb-3 ">
+      <app-category-item [tag]="tag"></app-category-item>
+    </div>
+    }
+  </div>
+
+  }
+</app-page-container>
+<router-outlet></router-outlet>

@@ -1,0 +1,62 @@
+<!-- Slider -->
+<app-page-container class="d-none d-lg-block">
+  <app-slider></app-slider>
+</app-page-container>
+
+<!-- Popular Categories -->
+<app-page-container>
+  <app-page-title title="Popular Categories"></app-page-title>
+  @if (popularCategoriesFetching() && !errorMessage()) {
+  <div class="d-flex justify-content-center align-items-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+  }@else if (errorMessage()){
+  <div class="d-flex justify-content-center align-items-center">
+    <p class="text-danger">{{ errorMessage() }}</p>
+  </div>
+  }@else {
+  <div class="row tags">
+    @for (tag of visibleTags(); track $index) {
+    <div class="col-4 col-md-2 mb-3">
+      <app-category-item [tag]="tag"></app-category-item>
+    </div>
+
+    }
+    <div class="col-4 col-sm-4 col-md-2 mb-3 d-flex align-items-center">
+      <button
+        class="tag d-flex justify-content-center align-items-center text-center moreTags"
+        (click)="goToCategories()"
+      >
+        Show more
+      </button>
+    </div>
+  </div>
+
+  }
+</app-page-container>
+
+<!-- Top Recipes -->
+<app-page-container>
+  <app-page-title title="Top Recipes"></app-page-title>
+  @if (popularCategoriesFetching() && !errorMessage()) {
+  <div class="d-flex justify-content-center align-items-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+  }@else if (errorMessage()){
+  <div class="d-flex justify-content-center align-items-center">
+    <p class="text-danger">{{ errorMessage() }}</p>
+  </div>
+  }@else {
+  <div class="row">
+    @for (recipe of topRecipes(); track $index) {
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <app-recipe-item [recipe]="recipe"></app-recipe-item>
+    </div>
+    }
+  </div>
+  }
+</app-page-container>

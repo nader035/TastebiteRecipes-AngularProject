@@ -1,0 +1,152 @@
+<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner px-5">
+    @if (isFetching() && !errorMessage()) {
+    <div class="carousel-item h-100 active">
+      <div class="carousel-body border p-4 rounded-5 h-100 w-100">
+        <div class="d-flex justify-content-center h-100 align-items-center p-5 gap-3">
+          @if (!errorMessage()) {
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <span>Loading...</span>
+
+          }@else {
+          <span class="text-black-50">
+            {{ errorMessage() }}
+          </span>
+          }
+        </div>
+      </div>
+    </div>
+    }@else if(errorMessage()){
+    <div class="carousel-item h-100 active">
+      <div class="carousel-body border p-4 rounded-5 h-100 w-100">
+        <div class="d-flex justify-content-center h-100 align-items-center p-5 gap-3">
+          <span>{{ errorMessage() }}</span>
+        </div>
+      </div>
+    </div>
+    }@else if(topRecipes().length == 0){
+    <div class="carousel-item h-100 active">
+      <div class="carousel-body border p-4 rounded-5 h-100 w-100">
+        <div class="d-flex justify-content-center h-100 align-items-center p-5 gap-3">
+          <span> No recipes found. Please try again with different filters. </span>
+        </div>
+      </div>
+    </div>
+    } @else{
+    <div class="carousel-item h-100 active">
+      <div
+        class="carousel-body border p-4 rounded-5 h-100 w-100 d-flex flex-row-reverse justify-content-between"
+      >
+        <img
+          [src]="topRecipes()[0]?.image"
+          class="rounded-5 img-fluid"
+          [alt]="topRecipes()[0]?.name"
+          loading="lazy"
+        />
+        <div class="carousel-info">
+          <h1 class="title">{{ topRecipes()[0]?.name }}</h1>
+          <span
+            class="d-block difficulty mt-3"
+            [class]="{
+              Easy: topRecipes()[0]?.difficulty === 'Easy',
+              Medium: topRecipes()[0]?.difficulty === 'Medium',
+              Hard: topRecipes()[0]?.difficulty === 'Hard'
+            }"
+            >{{ topRecipes()[0]?.difficulty }}</span
+          >
+          <div class="tags d-flex flex-wrap gap-2 mt-3">
+            @for (tag of topRecipes()[0]?.tags; track $index) {
+            <span class="badge text-bg-dark">{{ tag }}</span>
+            }
+          </div>
+
+          <div class="tags d-flex gap-2 mt-3">
+            @for (mealType of topRecipes()[0]?.mealType; track $index) {
+            <span class="d-block badge text-bg-danger">{{ mealType }}</span>
+            }
+          </div>
+          <div class="ingredients">
+            <h5 class="title mt-2">Ingredients</h5>
+            <div class="tags d-flex flex-wrap gap-2">
+              @for (ingredient of topRecipes()[0]?.ingredients; track $index) {
+              <span class="d-block badge text-bg-danger">{{ ingredient }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    @for (recipe of topRecipes(); track $index) { @if ($index != 0) {
+    <div class="carousel-item h-100">
+      <div
+        class="carousel-body border p-4 rounded-5 h-100 w-100 d-flex flex-row-reverse justify-content-between"
+      >
+        <img [src]="recipe.image" class="rounded-5 img-fluid" [alt]="recipe.name" loading="lazy" />
+        <div class="carousel-info">
+          <h1 class="title">{{ recipe.name }}</h1>
+          <span
+            class="d-block difficulty mt-3"
+            [class]="{
+              Easy: recipe.difficulty === 'Easy',
+              Medium: recipe.difficulty === 'Medium',
+              Hard: recipe.difficulty === 'Hard'
+            }"
+            >{{ recipe.difficulty }}</span
+          >
+          <div class="tags d-flex flex-wrap gap-2 mt-3">
+            @for (tag of recipe.tags; track $index) {
+            <span class="badge text-bg-dark">{{ tag }}</span>
+            }
+          </div>
+
+          <div class="tags d-flex gap-2 mt-3">
+            @for (mealType of recipe.mealType; track $index) {
+            <span class="d-block badge text-bg-danger">{{ mealType }}</span>
+            }
+          </div>
+          <div class="ingredients">
+            <h5 class="title mt-2">Ingredients</h5>
+            <div class="tags d-flex flex-wrap gap-2">
+              @for (ingredient of recipe.ingredients; track $index) {
+              <span class="d-block badge text-bg-danger">{{ ingredient }}</span>
+              }
+            </div>
+          </div>
+          <div class="ratings mt-auto">
+            <h5 class="title mt-2">Ratings</h5>
+            <div class="tags d-flex flex-wrap gap-2">
+              <span
+                class="d-block badge"
+                [style]="{
+                  'background-color': recipe.rating >= 1 ? 'green' : 'red'
+                }"
+                >{{ recipe.rating }}</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    } } }
+  </div>
+  <button
+    class="carousel-control-prev text-bg-dark"
+    type="button"
+    data-bs-target="#carouselExampleAutoplaying"
+    data-bs-slide="prev"
+  >
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button
+    class="carousel-control-next text-bg-dark"
+    type="button"
+    data-bs-target="#carouselExampleAutoplaying"
+    data-bs-slide="next"
+  >
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>

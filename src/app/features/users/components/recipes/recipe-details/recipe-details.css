@@ -1,0 +1,54 @@
+h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+.recipe-image {
+  max-width: 500px;
+  max-width: 500px;
+  object-fit: contain;
+}
+.recipe-image img {
+  width: 100%;
+  height: 100%;
+}
+.IngredientsList {
+}
+.IngredientsList .form-check-input {
+  border-radius: 50%;
+  border-color: black;
+}
+.IngredientsList .form-check-input:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(253, 13, 13, 0.25);
+}
+.IngredientsList .form-check-input:active {
+  box-shadow: 0 0 0 0.25rem rgba(253, 13, 13, 0.25);
+}
+.IngredientsList .form-check-input:checked + label {
+  text-decoration: line-through;
+  color: #ff632fa5;
+}
+.InstructionsList li {
+  position: relative;
+  padding-left: 30px !important;
+  display: flex;
+  align-items: center;
+}
+.InstructionsList li::marker {
+  content: '';
+}
+.InstructionsList li::before {
+  content: attr(id);
+  position: absolute;
+  left: 0px;
+  font-size: 13px;
+  color: white;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

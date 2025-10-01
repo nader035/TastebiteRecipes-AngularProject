@@ -1,0 +1,19 @@
+<div class="recipe-card border p-3 rounded-3 h-100">
+  <div class="recipe-image rounded-3 overflow-hidden">
+    <img src="{{ recipe().image }}" class="img-fluid" alt="{{ recipe().name }}" loading="lazy" />
+  </div>
+  <div class="recipe-info mt-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="recipe-rating text-warning d-flex gap-2">
+        <span class="d-flex gap-1">
+          @for( i of [1,2,3,4,5] ; track $index ){@if (i < recipe().rating) {
+          <i class="bi bi-star-fill"></i>
+
+          } }
+        </span>
+        <span>{{ recipe().rating }}</span>
+      </div>
+    </div>
+    <h5 class="m-0">{{ recipe().name }}</h5>
+  </div>
+</div>
